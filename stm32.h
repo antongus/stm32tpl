@@ -97,6 +97,9 @@
 || (defined STM32F10X_LD_VL) || (defined STM32F10X_MD) || (defined STM32F10X_MD_VL) || (defined STM32F10X_XL)
 #  define STM32TPL_STM32F1XX
 #  include "CMSIS/stm32f10x.h"
+#elif (defined STM32U031xx) || (defined STM32U073xx) || (defined STM32U083xx)
+#  define STM32TPL_STM32U0XX
+#  include "CMSIS/stm32u0xx.h"
 #else
 #  error "Unknown chip!"
 #endif
@@ -108,7 +111,8 @@
  || (defined STM32TPL_STM32F0XX) \
  || (defined STM32TPL_STM32F7XX) \
  || (defined STM32TPL_STM32H7XX) \
- || (defined STM32TPL_STM32G4XX)
+ || (defined STM32TPL_STM32G4XX) \
+ || (defined STM32TPL_STM32U0XX)
 typedef IRQn_Type IRQn;    // in some headers IRQn type was renamed to IRQn_Type.
 #endif
 
@@ -134,6 +138,7 @@ enum ChipType
 	stm32L0XX,         ///< stm32L0xx chips
 	stm32F0XX,         ///< stm32F0xx chips
 	stm32L1XX,         ///< stm32L1xx chips
+	stm32U0XX,         ///< stm32U0xx chips
 };
 
 
@@ -313,6 +318,16 @@ struct ChipCaps<stm32L1XX>
 	static const uint32_t FLASH_SIZE_ADDR = 0x1FF800CC;  // for Cat.3, Cat.4, Cat.5 and Cat.6 devices
 };
 
+template<>
+struct ChipCaps<stm32U0XX>
+{
+	static const uint32_t MAX_FREQ  = 56000000;
+	static const uint32_t APB1_FREQ = 56000000;
+	static const uint32_t APB2_FREQ = 56000000;
+	static const uint32_t DEVICE_ID_ADDR = 0x1FFF6E50;  // UID_BASE
+	static const uint32_t FLASH_SIZE_ADDR = 0x1FFF6EA0;  // FLASHSIZE_BASE
+};
+
 template<ChipType chipType>
 struct ChipInfo : public ChipCaps<chipType>
 {
@@ -379,6 +394,8 @@ template<ChipType chipType> struct ChipInfo;
 	typedef ChipInfo<stm32L1XX> chip;
 #elif (defined STM32TPL_STM32F0XX)
 	typedef ChipInfo<stm32F0XX> chip;
+#elif (defined STM32TPL_STM32U0XX)
+	typedef ChipInfo<stm32U0XX> chip;
 #else
 #	error Chip type (STM32FXXX_XX) must be defined.
 #endif
