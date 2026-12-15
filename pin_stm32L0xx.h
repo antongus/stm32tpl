@@ -24,7 +24,8 @@
  *
  *
  *  file         : pin_stm32L0xx.h
- *  description  : GPIO pin manipulation class template for STM32L0xx and STM32F0xx.
+ *  description  : GPIO pin manipulation class template for STM32L0xx, STM32F0xx,
+ *                 STM32F3xx, STM32G4xx and STM32U0xx.
  *                 Inspired by AVR macros from Askold Volkov
  *
  * USAGE:
@@ -103,6 +104,17 @@ enum
 	pGPIOE_BASE      = 0x48001000UL,
 	pGPIOF_BASE      = 0x48001400UL,
 	pGPIOG_BASE      = 0x48001800UL,
+};
+#elif defined(STM32TPL_PIN_STM32U0XX)
+// STM32U0 GPIOs (IOPORT) base addresses, ports A-F
+enum
+{
+	pGPIOA_BASE      = 0x50000000UL,
+	pGPIOB_BASE      = 0x50000400UL,
+	pGPIOC_BASE      = 0x50000800UL,
+	pGPIOD_BASE      = 0x50000C00UL,
+	pGPIOE_BASE      = 0x50001000UL,
+	pGPIOF_BASE      = 0x50001400UL,
 };
 #else // by default STM32L00x assumed
 enum
@@ -236,7 +248,7 @@ template<> struct port_gpio_t<'D'>
 	enum { GPIOx_BASE = pGPIOD_BASE };
 };
 
-#if defined(STM32TPL_PIN_STM32F0XX) || defined(STM32TPL_PIN_STM32F3XX) || defined(STM32TPL_PIN_STM32G4XX)
+#if defined(STM32TPL_PIN_STM32F0XX) || defined(STM32TPL_PIN_STM32F3XX) || defined(STM32TPL_PIN_STM32G4XX) || defined(STM32TPL_PIN_STM32U0XX)
 template<> struct port_gpio_t<'E'>
 {
 	enum { GPIOx_BASE = pGPIOE_BASE };
@@ -246,13 +258,15 @@ template<> struct port_gpio_t<'F'>
 {
 	enum { GPIOx_BASE = pGPIOF_BASE };
 };
+#endif
 
+#if defined(STM32TPL_PIN_STM32F0XX) || defined(STM32TPL_PIN_STM32F3XX) || defined(STM32TPL_PIN_STM32G4XX)
 template<> struct port_gpio_t<'G'>
 {
 	enum { GPIOx_BASE = pGPIOG_BASE };
 };
-
-#else
+#elif !defined(STM32TPL_PIN_STM32U0XX)
+// STM32L0xx has no port E/F/G, but has port H
 template<> struct port_gpio_t<'H'>
 {
 	enum { GPIOx_BASE = pGPIOH_BASE };

@@ -79,6 +79,9 @@
 #elif (defined STM32F10X_CL) || (defined STM32F10X_HD) || (defined STM32F10X_LD) \
 || (defined STM32F10X_LD_VL) || (defined STM32F10X_MD) || (defined STM32F10X_MD_VL) || (defined STM32F10X_XL)
 #  include "pin_stm32F1xx.h"
+#elif (defined STM32U031xx) || (defined STM32U073xx) || (defined STM32U083xx)
+#  define STM32TPL_PIN_STM32U0XX
+#  include "pin_stm32L0xx.h"
 #else
 #  error "Unknown chip!"
 #endif
