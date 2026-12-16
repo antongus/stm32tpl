@@ -171,7 +171,7 @@ template<> struct DmaChannelTraits<DMA1_CH1>
 
 template<> struct DmaChannelTraits<DMA1_CH2>
 {
-#if (defined STM32TPL_STM32L0XX) || (defined STM32TPL_STM32F0XX)
+#if (defined STM32TPL_STM32L0XX) || (defined STM32TPL_STM32F0XX) || (defined STM32TPL_STM32U0XX)
 	static const IRQn DMAChannel_IRQn = DMA1_Channel2_3_IRQn;
 #else
 	static const IRQn DMAChannel_IRQn = DMA1_Channel2_IRQn;
@@ -201,7 +201,7 @@ template<> struct DmaChannelTraits<DMA1_CH2>
 
 template<> struct DmaChannelTraits<DMA1_CH3>
 {
-#if (defined STM32TPL_STM32L0XX) || (defined STM32TPL_STM32F0XX)
+#if (defined STM32TPL_STM32L0XX) || (defined STM32TPL_STM32F0XX) || (defined STM32TPL_STM32U0XX)
 	static const IRQn DMAChannel_IRQn = DMA1_Channel2_3_IRQn;
 #else
 	static const IRQn DMAChannel_IRQn = DMA1_Channel3_IRQn;
@@ -230,6 +230,8 @@ template<> struct DmaChannelTraits<DMA1_CH4>
 {
 #if (defined STM32TPL_STM32L0XX) || (defined STM32TPL_STM32F0XX)
 	static const IRQn DMAChannel_IRQn = DMA1_Channel4_5_6_7_IRQn;
+#elif (defined STM32TPL_STM32U0XX)
+	static const IRQn DMAChannel_IRQn = DMA1_Ch4_7_DMA2_Ch1_5_DMAMUX_OVR_IRQn;
 #else
 	static const IRQn DMAChannel_IRQn = DMA1_Channel4_IRQn;
 #endif
@@ -256,6 +258,8 @@ template<> struct DmaChannelTraits<DMA1_CH5>
 {
 #if (defined STM32TPL_STM32L0XX) || (defined STM32TPL_STM32F0XX)
 	static const IRQn DMAChannel_IRQn = DMA1_Channel4_5_6_7_IRQn;
+#elif (defined STM32TPL_STM32U0XX)
+	static const IRQn DMAChannel_IRQn = DMA1_Ch4_7_DMA2_Ch1_5_DMAMUX_OVR_IRQn;
 #else
 	static const IRQn DMAChannel_IRQn = DMA1_Channel5_IRQn;
 #endif
@@ -283,6 +287,8 @@ template<> struct DmaChannelTraits<DMA1_CH6>
 {
 #if (defined STM32TPL_STM32L0XX) || (defined STM32TPL_STM32F0XX)
 	static const IRQn DMAChannel_IRQn = DMA1_Channel4_5_6_7_IRQn;
+#elif (defined STM32TPL_STM32U0XX)
+	static const IRQn DMAChannel_IRQn = DMA1_Ch4_7_DMA2_Ch1_5_DMAMUX_OVR_IRQn;
 #else
 	static const IRQn DMAChannel_IRQn = DMA1_Channel6_IRQn;
 #endif
@@ -309,6 +315,8 @@ template<> struct DmaChannelTraits<DMA1_CH7>
 {
 #if (defined STM32TPL_STM32L0XX) || (defined STM32TPL_STM32F0XX)
 	static const IRQn DMAChannel_IRQn = DMA1_Channel4_5_6_7_IRQn;
+#elif (defined STM32TPL_STM32U0XX)
+	static const IRQn DMAChannel_IRQn = DMA1_Ch4_7_DMA2_Ch1_5_DMAMUX_OVR_IRQn;
 #else
 	static const IRQn DMAChannel_IRQn = DMA1_Channel7_IRQn;
 #endif
@@ -347,7 +355,11 @@ template<> struct DmaChannelTraits<DMA1_CH8>
 #ifdef HAS_DMA2
 template<> struct DmaChannelTraits<DMA2_CH1>
 {
+#if (defined STM32TPL_STM32U0XX)
+	static const IRQn DMAChannel_IRQn = DMA1_Ch4_7_DMA2_Ch1_5_DMAMUX_OVR_IRQn;
+#else
 	static const IRQn DMAChannel_IRQn = DMA2_Channel1_IRQn;
+#endif
 	enum
 	{
 		DMA_NO = 2,
@@ -357,7 +369,11 @@ template<> struct DmaChannelTraits<DMA2_CH1>
 
 template<> struct DmaChannelTraits<DMA2_CH2>
 {
+#if (defined STM32TPL_STM32U0XX)
+	static const IRQn DMAChannel_IRQn = DMA1_Ch4_7_DMA2_Ch1_5_DMAMUX_OVR_IRQn;
+#else
 	static const IRQn DMAChannel_IRQn = DMA2_Channel2_IRQn;
+#endif
 	enum
 	{
 		DMA_NO = 2,
@@ -367,7 +383,11 @@ template<> struct DmaChannelTraits<DMA2_CH2>
 
 template<> struct DmaChannelTraits<DMA2_CH3>
 {
+#if (defined STM32TPL_STM32U0XX)
+	static const IRQn DMAChannel_IRQn = DMA1_Ch4_7_DMA2_Ch1_5_DMAMUX_OVR_IRQn;
+#else
 	static const IRQn DMAChannel_IRQn = DMA2_Channel3_IRQn;
+#endif
 	enum
 	{
 		DMA_NO = 2,
@@ -377,7 +397,9 @@ template<> struct DmaChannelTraits<DMA2_CH3>
 
 template<> struct DmaChannelTraits<DMA2_CH4>
 {
-#if (defined STM32F10X_CL) || (defined STM32TPL_STM32L1XX) || (defined STM32TPL_STM32F3XX) || (defined STM32TPL_STM32G4XX)
+#if (defined STM32TPL_STM32U0XX)
+	static const IRQn DMAChannel_IRQn = DMA1_Ch4_7_DMA2_Ch1_5_DMAMUX_OVR_IRQn;
+#elif (defined STM32F10X_CL) || (defined STM32TPL_STM32L1XX) || (defined STM32TPL_STM32F3XX) || (defined STM32TPL_STM32G4XX)
 	static const IRQn DMAChannel_IRQn = DMA2_Channel4_IRQn;
 #else
 	static const IRQn DMAChannel_IRQn = DMA2_Channel4_5_IRQn;
@@ -391,7 +413,9 @@ template<> struct DmaChannelTraits<DMA2_CH4>
 
 template<> struct DmaChannelTraits<DMA2_CH5>
 {
-#if (defined STM32F10X_CL) || (defined STM32TPL_STM32L1XX) || (defined STM32TPL_STM32F3XX) || (defined STM32TPL_STM32G4XX)
+#if (defined STM32TPL_STM32U0XX)
+	static const IRQn DMAChannel_IRQn = DMA1_Ch4_7_DMA2_Ch1_5_DMAMUX_OVR_IRQn;
+#elif (defined STM32F10X_CL) || (defined STM32TPL_STM32L1XX) || (defined STM32TPL_STM32F3XX) || (defined STM32TPL_STM32G4XX)
 	static const IRQn DMAChannel_IRQn = DMA2_Channel5_IRQn;
 #else
 	static const IRQn DMAChannel_IRQn = DMA2_Channel4_5_IRQn;
@@ -617,6 +641,94 @@ enum class DmaRequest : uint32_t
 };
 #endif
 
+#if defined(STM32TPL_STM32U0XX)
+/**
+ * DMAMUX request lines (RM0503 Table 49).
+ * DMAMUX is programmable: any request can be routed to any DMA channel,
+ * so the whole list is shared by all channels.
+ */
+enum class DmaRequest : uint32_t
+{
+	CH_SEL_NONE            = 0,
+	CH_SEL_REQ_GEN0        = 1,
+	CH_SEL_REQ_GEN1        = 2,
+	CH_SEL_REQ_GEN2        = 3,
+	CH_SEL_REQ_GEN3        = 4,
+	CH_SEL_ADC             = 5,
+	CH_SEL_AES_IN          = 6,
+	CH_SEL_AES_OUT         = 7,
+	CH_SEL_DAC_CH1         = 8,
+	CH_SEL_I2C1_RX         = 9,
+	CH_SEL_I2C1_TX         = 10,
+	CH_SEL_I2C2_RX         = 11,
+	CH_SEL_I2C2_TX         = 12,
+	CH_SEL_I2C3_RX         = 13,
+	CH_SEL_I2C3_TX         = 14,
+	CH_SEL_I2C4_RX         = 15,
+	CH_SEL_I2C4_TX         = 16,
+	CH_SEL_LPTIM1_IC1      = 17,
+	CH_SEL_LPTIM1_IC2      = 18,
+	CH_SEL_LPTIM1_IC3      = 19,
+	CH_SEL_LPTIM1_IC4      = 20,
+	CH_SEL_LPTIM1_UE       = 21,
+	CH_SEL_LPTIM2_IC1      = 22,
+	CH_SEL_LPTIM2_IC2      = 23,
+	CH_SEL_LPTIM2_UE       = 24,
+	CH_SEL_LPTIM3_IC1      = 25,
+	CH_SEL_LPTIM3_IC2      = 26,
+	CH_SEL_LPTIM3_IC3      = 27,
+	CH_SEL_LPTIM3_IC4      = 28,
+	CH_SEL_LPTIM3_UE       = 29,
+	CH_SEL_LPUART1_RX      = 30,
+	CH_SEL_LPUART1_TX      = 31,
+	CH_SEL_LPUART2_RX      = 32,
+	CH_SEL_LPUART2_TX      = 33,
+	CH_SEL_LPUART3_RX      = 34,
+	CH_SEL_LPUART3_TX      = 35,
+	CH_SEL_SPI1_RX         = 36,
+	CH_SEL_SPI1_TX         = 37,
+	CH_SEL_SPI2_RX         = 38,
+	CH_SEL_SPI2_TX         = 39,
+	CH_SEL_SPI3_RX         = 40,
+	CH_SEL_SPI3_TX         = 41,
+	CH_SEL_TIM1_CH1        = 42,
+	CH_SEL_TIM1_CH2        = 43,
+	CH_SEL_TIM1_CH3        = 44,
+	CH_SEL_TIM1_CH4        = 45,
+	CH_SEL_TIM1_TRIG_COM   = 46,
+	CH_SEL_TIM1_UP         = 47,
+	CH_SEL_TIM2_CH1        = 48,
+	CH_SEL_TIM2_CH2        = 49,
+	CH_SEL_TIM2_CH3        = 50,
+	CH_SEL_TIM2_CH4        = 51,
+	CH_SEL_TIM2_TRIG       = 52,
+	CH_SEL_TIM2_UP         = 53,
+	CH_SEL_TIM3_CH1        = 54,
+	CH_SEL_TIM3_CH2        = 55,
+	CH_SEL_TIM3_CH3        = 56,
+	CH_SEL_TIM3_CH4        = 57,
+	CH_SEL_TIM3_TRIG       = 58,
+	CH_SEL_TIM3_UP         = 59,
+	CH_SEL_TIM6_UP         = 60,
+	CH_SEL_TIM7_UP         = 61,
+	CH_SEL_TIM15_CH1       = 62,
+	CH_SEL_TIM15_CH2       = 63,
+	CH_SEL_TIM15_TRIG_COM  = 64,
+	CH_SEL_TIM15_UP        = 65,
+	CH_SEL_TIM16_CH1       = 66,
+	CH_SEL_TIM16_COM       = 67,
+	CH_SEL_TIM16_UP        = 68,
+	CH_SEL_USART1_RX       = 69,
+	CH_SEL_USART1_TX       = 70,
+	CH_SEL_USART2_RX       = 71,
+	CH_SEL_USART2_TX       = 72,
+	CH_SEL_USART3_RX       = 73,
+	CH_SEL_USART3_TX       = 74,
+	CH_SEL_USART4_RX       = 75,
+	CH_SEL_USART4_TX       = 76
+};
+#endif
+
 
 template<DmaChannelNum chNum>
 class DmaChannel
@@ -659,12 +771,15 @@ public:
 	}
 #endif
 
-#if defined(STM32TPL_STM32G4XX)
+#if defined(STM32TPL_STM32G4XX) || defined(STM32TPL_STM32U0XX)
 	using ChannelSelection = DmaRequest;
 	enum
 	{
-		// DMA2 DMAMUX regs start at +0x20 on all G4, regardless of channels count
+#if defined(STM32TPL_STM32U0XX)  // DMAMUX channels 0..6 -> DMA1, 7..11 -> DMA2
+		DMAMUX_DMA2_CH_OFFSET = 7,
+#else  // all G4: DMA2 DMAMUX regs start at +0x20, regardless of channels count
 		DMAMUX_DMA2_CH_OFFSET = 8,
+#endif
 		DMAMUX_CCR_BASE = DMAMUX1_Channel0_BASE
 				+ 0x04 * ((DMA_NO == 1) ? (CHANNEL_NO - 1) : (CHANNEL_NO - 1 + DMAMUX_DMA2_CH_OFFSET))
 	};

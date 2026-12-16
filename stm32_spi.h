@@ -50,10 +50,10 @@ namespace SPI
 enum SpiNum
 {
 	SPI_1
-#if (defined RCC_APB1ENR_SPI2EN) || (defined RCC_APB1ENR1_SPI2EN)
+#if (defined RCC_APB1ENR_SPI2EN) || (defined RCC_APB1ENR1_SPI2EN) || (defined RCC_APBENR1_SPI2EN)
 	,SPI_2
 #endif
-#if (defined RCC_APB1ENR_SPI3EN) || (defined RCC_APB1ENR1_SPI3EN)
+#if (defined RCC_APB1ENR_SPI3EN) || (defined RCC_APB1ENR1_SPI3EN) || (defined RCC_APBENR1_SPI3EN)
 	,SPI_3
 #endif
 };
@@ -167,7 +167,7 @@ template<> struct SpiPins<SPI_1>
 	static const PinAltFunction ALT_FUNC_SPIx = ALT_FUNC_SPI1;
 #elif (defined STM32TPL_STM32L0XX) || (defined STM32TPL_STM32F0XX)
 	static const PinAltFunction ALT_FUNC_SPIx = ALT_FUNC_0;
-#elif (defined STM32TPL_STM32F3XX) || (defined STM32TPL_STM32G4XX)
+#elif (defined STM32TPL_STM32F3XX) || (defined STM32TPL_STM32G4XX) || (defined STM32TPL_STM32U0XX)
 	static const PinAltFunction ALT_FUNC_SPIx = ALT_FUNC_5;
 #endif
 };
@@ -181,12 +181,12 @@ template<> struct SpiPins<SPI_1, REMAP_FULL>
 	static const PinAltFunction ALT_FUNC_SPIx = ALT_FUNC_SPI1;
 #elif (defined STM32TPL_STM32L0XX) || (defined STM32TPL_STM32F0XX)
 	static const PinAltFunction ALT_FUNC_SPIx = ALT_FUNC_0;
-#elif (defined STM32TPL_STM32F3XX) || (defined STM32TPL_STM32G4XX)
+#elif (defined STM32TPL_STM32F3XX) || (defined STM32TPL_STM32G4XX) || (defined STM32TPL_STM32U0XX)
 	static const PinAltFunction ALT_FUNC_SPIx = ALT_FUNC_5;
 #endif
 };
 
-#if !defined(STM32TPL_STM32G4XX)  // G4 has no second SPI1 remap
+#if !defined(STM32TPL_STM32G4XX) && !defined(STM32TPL_STM32U0XX)  // G4 and U0 have no second SPI1 remap
 template<> struct SpiPins<SPI_1, REMAP_2>
 {
 #if (defined STM32TPL_STM32F3XX)
@@ -208,7 +208,7 @@ template<> struct SpiPins<SPI_1, REMAP_2>
 };
 #endif
 
-#if (defined RCC_APB1ENR_SPI2EN) || (defined RCC_APB1ENR1_SPI2EN)
+#if (defined RCC_APB1ENR_SPI2EN) || (defined RCC_APB1ENR1_SPI2EN) || (defined RCC_APBENR1_SPI2EN)
 template<> struct SpiPins<SPI_2>
 {
 #if (defined STM32TPL_STM32F3XX) || (defined STM32TPL_STM32G4XX)
@@ -222,7 +222,7 @@ template<> struct SpiPins<SPI_2>
 	static const PinAltFunction ALT_FUNC_SPIx = ALT_FUNC_SPI2;
 #elif (defined STM32TPL_STM32L0XX) || (defined STM32TPL_STM32F0XX)
 	static const PinAltFunction ALT_FUNC_SPIx = ALT_FUNC_0;
-#elif (defined STM32TPL_STM32F3XX) || (defined STM32TPL_STM32G4XX)
+#elif (defined STM32TPL_STM32F3XX) || (defined STM32TPL_STM32G4XX) || (defined STM32TPL_STM32U0XX)
 	static const PinAltFunction ALT_FUNC_SPIx = ALT_FUNC_5;
 #endif
 };
@@ -237,9 +237,20 @@ template<> struct SpiPins<SPI_2, REMAP_FULL>
 };
 #endif
 
+#if (defined STM32TPL_STM32U0XX)
+// SCK on PB13, data lines on PC2/PC3
+template<> struct SpiPins<SPI_2, REMAP_FULL>
+{
+	typedef Pin<'B', 13> PinSCK;
+	typedef Pin<'C', 2> PinMISO;
+	typedef Pin<'C', 3> PinMOSI;
+	static const PinAltFunction ALT_FUNC_SPIx = ALT_FUNC_5;
+};
+#endif
+
 #endif  // #if (defined RCC_APB1ENR_SPI2EN)
 
-#if (defined RCC_APB1ENR_SPI3EN) || (defined RCC_APB1ENR1_SPI3EN)
+#if (defined RCC_APB1ENR_SPI3EN) || (defined RCC_APB1ENR1_SPI3EN) || (defined RCC_APBENR1_SPI3EN)
 template<> struct SpiPins<SPI_3>
 {
 	typedef Pin<'B', 3> PinSCK;
@@ -247,7 +258,7 @@ template<> struct SpiPins<SPI_3>
 	typedef Pin<'B', 5> PinMOSI;
 #if (defined STM32TPL_F2xxF4xx) || (defined STM32TPL_STM32L1XX)
 	static const PinAltFunction ALT_FUNC_SPIx = ALT_FUNC_SPI3;
-#elif (defined STM32TPL_STM32F3XX) || (defined STM32TPL_STM32G4XX)
+#elif (defined STM32TPL_STM32F3XX) || (defined STM32TPL_STM32G4XX) || (defined STM32TPL_STM32U0XX)
 	static const PinAltFunction ALT_FUNC_SPIx = ALT_FUNC_6;
 #endif
 };
@@ -259,7 +270,7 @@ template<> struct SpiPins<SPI_3, REMAP_FULL>
 	typedef Pin<'C', 12> PinMOSI;
 #if (defined STM32TPL_F2xxF4xx) || (defined STM32TPL_STM32L1XX)
 	static const PinAltFunction ALT_FUNC_SPIx = ALT_FUNC_SPI3;
-#elif (defined STM32TPL_STM32F3XX) || (defined STM32TPL_STM32G4XX)
+#elif (defined STM32TPL_STM32F3XX) || (defined STM32TPL_STM32G4XX) || (defined STM32TPL_STM32U0XX)
 	static const PinAltFunction ALT_FUNC_SPIx = ALT_FUNC_6;
 #endif
 };
@@ -303,7 +314,7 @@ template<> struct SpiTraits<SPI_1>
 
 	typedef DMA::Dma2Channel2 RxDmaStream;
 	typedef DMA::Dma2Channel3 TxDmaStream;
-#elif (defined STM32TPL_STM32L0XX) || (defined STM32TPL_STM32G4XX)
+#elif (defined STM32TPL_STM32L0XX) || (defined STM32TPL_STM32G4XX) || (defined STM32TPL_STM32U0XX)
 	typedef DMA::Dma1Channel2 RxDmaStream;
 	typedef DMA::Dma1Channel3 TxDmaStream;
 	static const RxDmaStream::ChannelSelection CH_SEL_SPIx_RX = RxDmaStream::ChannelSelection::CH_SEL_SPI1_RX;
@@ -313,15 +324,24 @@ template<> struct SpiTraits<SPI_1>
 	typedef DMA::Dma1Channel3 TxDmaStream;
 #endif
 
+#if (defined STM32TPL_STM32U0XX)
+	INLINE static void EnableClocks()  { RCC->APBENR2 |= RCC_APBENR2_SPI1EN;  __DSB(); }
+	INLINE static void DisableClocks() { RCC->APBENR2 &= ~RCC_APBENR2_SPI1EN; __DSB(); }
+#else
 	INLINE static void EnableClocks()  { RCC->APB2ENR |= RCC_APB2ENR_SPI1EN;  __DSB(); }
 	INLINE static void DisableClocks() { RCC->APB2ENR &= ~RCC_APB2ENR_SPI1EN; __DSB(); }
+#endif
 
 };
 
-#if (defined RCC_APB1ENR_SPI2EN) || (defined RCC_APB1ENR1_SPI2EN)
+#if (defined RCC_APB1ENR_SPI2EN) || (defined RCC_APB1ENR1_SPI2EN) || (defined RCC_APBENR1_SPI2EN)
 template<> struct SpiTraits<SPI_2>
 {
+#if (defined STM32TPL_STM32U0XX)
+	static const IRQn SPIx_IRQn  = SPI2_3_IRQn;  // SPI2 and SPI3 share IRQ on U0
+#else
 	static const IRQn SPIx_IRQn  = SPI2_IRQn;
+#endif
 	enum
 	{
 		SPIx_BASE               = SPI2_BASE,
@@ -334,7 +354,7 @@ template<> struct SpiTraits<SPI_2>
 
 	typedef DMA::Dma1Channel3 RxDmaStream;
 	typedef DMA::Dma1Channel4 TxDmaStream;
-#elif (defined STM32TPL_STM32L0XX) || (defined STM32TPL_STM32G4XX)
+#elif (defined STM32TPL_STM32L0XX) || (defined STM32TPL_STM32G4XX) || (defined STM32TPL_STM32U0XX)
 	typedef DMA::Dma1Channel4 RxDmaStream;
 	typedef DMA::Dma1Channel5 TxDmaStream;
 	static const RxDmaStream::ChannelSelection CH_SEL_SPIx_RX = RxDmaStream::ChannelSelection::CH_SEL_SPI2_RX;
@@ -347,6 +367,9 @@ template<> struct SpiTraits<SPI_2>
 #if (defined STM32TPL_STM32G4XX)
 	INLINE static void EnableClocks()  { RCC->APB1ENR1 |= RCC_APB1ENR1_SPI2EN;  __DSB(); }
 	INLINE static void DisableClocks() { RCC->APB1ENR1 &= ~RCC_APB1ENR1_SPI2EN; __DSB(); }
+#elif (defined STM32TPL_STM32U0XX)
+	INLINE static void EnableClocks()  { RCC->APBENR1 |= RCC_APBENR1_SPI2EN;  __DSB(); }
+	INLINE static void DisableClocks() { RCC->APBENR1 &= ~RCC_APBENR1_SPI2EN; __DSB(); }
 #else
 	INLINE static void EnableClocks()  { RCC->APB1ENR |= RCC_APB1ENR_SPI2EN;  __DSB(); }
 	INLINE static void DisableClocks() { RCC->APB1ENR &= ~RCC_APB1ENR_SPI2EN; __DSB(); }
@@ -354,10 +377,14 @@ template<> struct SpiTraits<SPI_2>
 };
 #endif
 
-#if (defined RCC_APB1ENR_SPI3EN) || (defined RCC_APB1ENR1_SPI3EN)
+#if (defined RCC_APB1ENR_SPI3EN) || (defined RCC_APB1ENR1_SPI3EN) || (defined RCC_APBENR1_SPI3EN)
 template<> struct SpiTraits<SPI_3>
 {
+#if (defined STM32TPL_STM32U0XX)
+	static const IRQn SPIx_IRQn  = SPI2_3_IRQn;  // SPI2 and SPI3 share IRQ on U0
+#else
 	static const IRQn SPIx_IRQn  = SPI3_IRQn;
+#endif
 	enum
 	{
 		SPIx_BASE               = SPI3_BASE,
@@ -375,7 +402,7 @@ template<> struct SpiTraits<SPI_3>
 
 	typedef DMA::Dma1Channel2 RxDmaStream;
 	typedef DMA::Dma1Channel5 TxDmaStream;
-#elif (defined STM32TPL_STM32G4XX)
+#elif (defined STM32TPL_STM32G4XX) || (defined STM32TPL_STM32U0XX)
 	typedef DMA::Dma2Channel1 RxDmaStream;
 	typedef DMA::Dma2Channel2 TxDmaStream;
 	static const RxDmaStream::ChannelSelection CH_SEL_SPIx_RX = RxDmaStream::ChannelSelection::CH_SEL_SPI3_RX;
@@ -388,6 +415,9 @@ template<> struct SpiTraits<SPI_3>
 #if (defined STM32TPL_STM32G4XX)
 	INLINE static void EnableClocks()  { RCC->APB1ENR1 |= RCC_APB1ENR1_SPI3EN;  __DSB(); }
 	INLINE static void DisableClocks() { RCC->APB1ENR1 &= ~RCC_APB1ENR1_SPI3EN; __DSB(); }
+#elif (defined STM32TPL_STM32U0XX)
+	INLINE static void EnableClocks()  { RCC->APBENR1 |= RCC_APBENR1_SPI3EN;  __DSB(); }
+	INLINE static void DisableClocks() { RCC->APBENR1 &= ~RCC_APBENR1_SPI3EN; __DSB(); }
 #else
 	INLINE static void EnableClocks()  { RCC->APB1ENR |= RCC_APB1ENR_SPI3EN;  __DSB(); }
 	INLINE static void DisableClocks() { RCC->APB1ENR &= ~RCC_APB1ENR_SPI3EN; __DSB(); }
@@ -423,7 +453,7 @@ struct DmaStrategyInterrupt
 	void initDmaInterrupt()
 	{
 	    // Enable RX DMA IRQ
-#if (!defined STM32TPL_STM32L0XX)
+#if (!defined STM32TPL_STM32L0XX) && (!defined STM32TPL_STM32U0XX)
 	    NVIC_SetPriority(DmaStream::DMAChannel_IRQn,
 	    		NVIC_EncodePriority(NVIC_GetPriorityGrouping(), Props::IrqPrioGroup, Props::IrqSubPrio));
 #else
@@ -504,7 +534,7 @@ private:
 #if (defined STM32TPL_F2xxF4xx)
 	enum { RX_DMA_CHANNEL   = Traits::RX_DMA_CHANNEL };
 	enum { TX_DMA_CHANNEL   = Traits::TX_DMA_CHANNEL };
-#elif (defined STM32TPL_STM32L0XX) || (defined STM32TPL_STM32G4XX)
+#elif (defined STM32TPL_STM32L0XX) || (defined STM32TPL_STM32G4XX) || (defined STM32TPL_STM32U0XX)
 	static const typename RxDmaStream::ChannelSelection CH_SEL_SPIx_RX = Traits::CH_SEL_SPIx_RX;
 	static const typename TxDmaStream::ChannelSelection CH_SEL_SPIx_TX = Traits::CH_SEL_SPIx_TX;
 #endif
@@ -563,7 +593,9 @@ void Spi<props, pins>::HwInit()
 #endif
 
 	// configure SPI
-	SPIx->I2SCFGR &= ~SPI_I2SCFGR_I2SMOD;
+#if defined(SPI_I2SCFGR_I2SMOD)
+	SPIx->I2SCFGR &= ~SPI_I2SCFGR_I2SMOD;  // make sure it is SPI, not I2S mode
+#endif
 #if (defined SPI_CR2_FRXTH)
 	SPIx->CR2 = SPI_CR2_FRXTH;
 #else
@@ -606,7 +638,7 @@ void Spi<props, pins>::BufRw(uint8_t * rxBuf, uint8_t const* txBuf, size_t cnt)
 
 	RxDmaStream::EnableClocks();
 	TxDmaStream::EnableClocks();
-#if (defined STM32TPL_STM32L0XX) || (defined STM32TPL_STM32G4XX)
+#if (defined STM32TPL_STM32L0XX) || (defined STM32TPL_STM32G4XX) || (defined STM32TPL_STM32U0XX)
 	RxDmaStream::SelectChannel(CH_SEL_SPIx_RX);
 	TxDmaStream::SelectChannel(CH_SEL_SPIx_TX);
 #endif
