@@ -44,6 +44,11 @@ namespace DMA
 #	define HAS_DMA2
 #endif
 
+// G411xB / G431 / G441 have only DMA1 ch.1..6 and DMA2 ch.1..6
+#if defined(STM32TPL_STM32G4XX) && (defined(STM32G411xB) || defined(STM32G431xx) || defined(STM32G441xx))
+#	define DMA_REDUCED_CHANNELS
+#endif
+
 /**
  * Enumeration for all DMA channels
  */
@@ -299,6 +304,7 @@ template<> struct DmaChannelTraits<DMA1_CH6>
 #endif
 };
 
+#ifndef DMA_REDUCED_CHANNELS
 template<> struct DmaChannelTraits<DMA1_CH7>
 {
 #if (defined STM32TPL_STM32L0XX) || (defined STM32TPL_STM32F0XX)
@@ -324,8 +330,9 @@ template<> struct DmaChannelTraits<DMA1_CH7>
 	};
 #endif
 };
+#endif  // DMA_REDUCED_CHANNELS
 
-#if defined(STM32TPL_STM32G4XX)
+#if defined(STM32TPL_STM32G4XX) && !defined(DMA_REDUCED_CHANNELS)
 template<> struct DmaChannelTraits<DMA1_CH8>
 {
 	static const IRQn DMAChannel_IRQn = DMA1_Channel8_IRQn;
@@ -406,7 +413,9 @@ template<> struct DmaChannelTraits<DMA2_CH6>
 		CHANNEL_NO = 6
 	};
 };
+#endif
 
+#if defined(STM32TPL_STM32G4XX) && !defined(DMA_REDUCED_CHANNELS)
 template<> struct DmaChannelTraits<DMA2_CH7>
 {
 	static const IRQn DMAChannel_IRQn = DMA2_Channel7_IRQn;
@@ -481,7 +490,7 @@ enum
 	DMA_CR_MEM2MEM           = (1 << 14)
 };
 
-#if defined(STM32TPL_STM32G4XX) && !defined(STM32G411xx)
+#if defined(STM32TPL_STM32G4XX)
 /**
  * DMAMUX request lines (RM0440 Table 93).
  * DMAMUX is programmable: any request can be routed to any DMA channel,
@@ -650,15 +659,12 @@ public:
 	}
 #endif
 
-#if defined(STM32TPL_STM32G4XX) && !defined(STM32G411xx)  // G411 has CSELR instead of DMAMUX
+#if defined(STM32TPL_STM32G4XX)
 	using ChannelSelection = DmaRequest;
 	enum
 	{
-#if defined(STM32G431xx)  // category 2 devices: DMAMUX channels 0..5 -> DMA1, 6..11 -> DMA2
-		DMAMUX_DMA2_CH_OFFSET = 6,
-#else
+		// DMA2 DMAMUX regs start at +0x20 on all G4, regardless of channels count
 		DMAMUX_DMA2_CH_OFFSET = 8,
-#endif
 		DMAMUX_CCR_BASE = DMAMUX1_Channel0_BASE
 				+ 0x04 * ((DMA_NO == 1) ? (CHANNEL_NO - 1) : (CHANNEL_NO - 1 + DMAMUX_DMA2_CH_OFFSET))
 	};
@@ -702,9 +708,11 @@ typedef DmaChannel<DMA1_CH3> Dma1Channel3;
 typedef DmaChannel<DMA1_CH4> Dma1Channel4;
 typedef DmaChannel<DMA1_CH5> Dma1Channel5;
 typedef DmaChannel<DMA1_CH6> Dma1Channel6;
+#ifndef DMA_REDUCED_CHANNELS
 typedef DmaChannel<DMA1_CH7> Dma1Channel7;
+#endif
 
-#if defined(STM32TPL_STM32G4XX)
+#if defined(STM32TPL_STM32G4XX) && !defined(DMA_REDUCED_CHANNELS)
 typedef DmaChannel<DMA1_CH8> Dma1Channel8;
 #endif
 
@@ -716,8 +724,10 @@ typedef DmaChannel<DMA2_CH4> Dma2Channel4;
 typedef DmaChannel<DMA2_CH5> Dma2Channel5;
 #	if defined(STM32TPL_STM32G4XX)
 typedef DmaChannel<DMA2_CH6> Dma2Channel6;
+#		ifndef DMA_REDUCED_CHANNELS
 typedef DmaChannel<DMA2_CH7> Dma2Channel7;
 typedef DmaChannel<DMA2_CH8> Dma2Channel8;
+#		endif
 #	endif
 #endif
 
